@@ -21,3 +21,18 @@ test('frontend media rendering rejects legacy stored injection payloads', () => 
   assert.equal(context.clean('data:image/svg+xml;base64,aGVsbG8='), '');
   assert.equal(context.clean('data:image/png;base64,aGVsbG8='), 'data:image/png;base64,aGVsbG8=');
 });
+test('auth forms submit to the right endpoint with and without .html in the URL', async () => {
+  const source = fs.readFileSync(path.join(__dirname, '../../frontend/auth.js'), 'utf8');
+  for (const [name, endpoint, label] of [['register', '/api/auth/register', 'Create Account'], ['login', '/api/auth/login', 'Login'], ['reset', '/api/auth/forgot', 'Send Reset Link']]) {
+    for (const pathname of [`/${name}.html`, `/${name}`, `/${name}/`]) {
+      const elements = {}, calls = [];
+      const element = id => elements[id] ||= { value: id === '#dob' ? '1995-01-01' : '', append() {}, replaceChildren() {}, remove() {} };
+      const context = { URL, URLSearchParams, setTimeout() {}, localStorage: { removeItem() {} }, sessionStorage: { getItem() {}, removeItem() {} }, location: { pathname, search: '' },
+        document: { querySelector: element, querySelectorAll: () => [], createElement: () => element('new') },
+        fetch: async url => { calls.push(url); return { ok: true, json: async () => ({ token: 't' }) }; } };
+      vm.runInNewContext(source, context);
+      await elements['#f'].onsubmit({ preventDefault() {} });
+      assert.deepEqual(calls, [endpoint], pathname); assert.equal(elements['#btn'].textContent, label, pathname);
+    }
+  }
+});

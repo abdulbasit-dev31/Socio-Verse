@@ -1,5 +1,6 @@
 /* SocioVerse auth pages | Abdul Basit */
-const $ = s => document.querySelector(s), page = location.pathname.split('/').pop();
+// Hosts such as Netlify serve /register.html as /register, so accept both forms.
+const $ = s => document.querySelector(s), page = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '') + '.html';
 function finishLogin() {
   const target = sessionStorage.getItem('returnTo') || '';
   sessionStorage.removeItem('returnTo');

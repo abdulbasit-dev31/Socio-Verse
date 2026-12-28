@@ -28,7 +28,8 @@ onShutdown(async ({ drained }) => {
 });
 
 export const config = {
-  path: ['/api/*', '/socket.io/*'],
+  // Socket.IO connects to exactly /socket.io/, which the wildcard alone does not match on Netlify's CDN.
+  path: ['/api/*', '/socket.io', '/socket.io/*'],
   includedFiles: ['../../backend/**', '!../../backend/.env', '!../../backend/.git/**', '!../../backend/test/**', '!../../backend/node_modules/.cache/**'],
 };
 export default server;

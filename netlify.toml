@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+# frontend/ is static; netlify/server/index.mjs runs the API and Socket.IO.
+[build]
+  publish = "frontend"
+  command = "echo 'No frontend build step'"
+
+[build.environment]
+  NODE_VERSION = "24"

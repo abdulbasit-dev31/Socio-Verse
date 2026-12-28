@@ -1,9 +1,14 @@
 {
-  "name": "socioverse-vercel",
+  "name": "socioverse",
   "private": true,
-  "description": "Vercel deployment wrapper; the app lives in backend/ and frontend/.",
+  "description": "Deployment wrapper for Netlify and Vercel; the app lives in backend/ and frontend/.",
   "scripts": {
     "postinstall": "npm install --prefix backend --omit=dev --no-audit --no-fund"
   },
-  "engines": { "node": "24.x" }
+  "dependencies": {
+    "@netlify/server": "^0.2.4"
+  },
+  "engines": {
+    "node": "24.x"
+  }
 }

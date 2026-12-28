@@ -12,6 +12,12 @@ Social networking app by Abdul Basit, built with Express, MongoDB and Socket.IO.
 
 Database connection failures stop startup with a clear error. Verify the connection string, Atlas network access and database credentials if startup fails. A port-in-use error means another process already occupies `PORT`.
 
+## Deploy to Netlify
+
+`netlify.toml` publishes `frontend/` as static files, and `netlify/server/index.mjs` runs the Express + Socket.IO backend on [Netlify Server](https://docs.netlify.com/build/server/), which keeps WebSocket connections open. Import the repository in Netlify (no build settings to change) and set these environment variables before the first deploy: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (the deployed origin), `NODE_ENV=production` and, for password-reset email, the SMTP settings. Redeploy after changing any of them.
+
+MongoDB must be a replica set (Atlas is) and must allow connections from anywhere (`0.0.0.0/0`). The server connects at startup, so a deploy with an unreachable database fails instead of replacing the working site. The server stops after about 5 idle minutes, so the first request afterwards is slower.
+
 ## Deploy to Vercel
 
 The repository root deploys as one Vercel project: `frontend/` is served as static files and `api/index.js` runs the Express + Socket.IO backend as a function (see `vercel.json`). Set these project environment variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (the deployed origin), `NODE_ENV=production` and, for password-reset email, the SMTP settings. MongoDB Atlas must allow connections from anywhere (`0.0.0.0/0`) because Vercel uses dynamic IPs.

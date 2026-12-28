@@ -10,7 +10,8 @@ const connectDB = async () => {
 
     console.log('Connecting to MongoDB...');
 
-    await mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 10000 });
+    // Hosts such as Netlify silently drop connections idle for 60s, so retire them first.
+    await mongoose.connect(mongoURI, { serverSelectionTimeoutMS: 10000, maxIdleTimeMS: 30000 });
 
     console.log('MongoDB connected successfully');
   } catch (error) {
